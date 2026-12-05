@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GBV Awareness | Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-icon">G</div>
+          <span>GBV<span class="brand-light"> AWARENESS</span></span>
+        </div>
+
+        <div class="side-label">MENU</div>
+
+        <nav>
+          <a href="#overview" class="nav-link active" data-section="overview">
+            <i data-lucide="layout-dashboard"></i> Overview
+          </a>
+          <a
+            href="#organizations"
+            class="nav-link"
+            data-section="organizations"
+          >
+            <i data-lucide="building-2"></i> Organizations
+          </a>
+          <a href="#videos" class="nav-link" data-section="videos">
+            <i data-lucide="video"></i> Videos
+          </a>
+          <a href="#messages" class="nav-link" data-section="messages">
+            <i data-lucide="messages-square"></i> Messages
+          </a>
+          <a href="#distribution" class="nav-link" data-section="distribution">
+            <i data-lucide="send"></i> Distribution
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="admin-profile">
+            <div class="avatar">A</div>
+            <div>
+              <strong>Administrator</strong>
+              <small>Central Admin</small>
+            </div>
+          </div>
+          <button class="logout-btn" onclick="logout()">
+            <i data-lucide="log-out"></i> Log out
+          </button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="menu-toggle" id="menuToggle">
+            <i data-lucide="menu"></i>
+          </button>
+
+          <div class="breadcrumb">
+            Workspace / <strong id="pageName">Overview</strong>
+          </div>
+
+          <div class="top-right">
+            <span class="live-status"><span></span> System active</span>
+            <div class="top-avatar">A</div>
+          </div>
+        </header>
+
+        <div class="content">
+          <!-- OVERVIEW -->
+          <section class="page-section active" id="overview">
+            <div class="welcome-row">
+              <div>
+                <p class="eyebrow">CONTROL CENTER</p>
+                <h1>Good day, Admin.</h1>
+                <p class="subheading">
+                  Manage your GBV awareness campaigns from one place.
+                </p>
+              </div>
+              <button class="primary-btn" onclick="showSection('distribution')">
+                <i data-lucide="plus"></i> New distribution
+              </button>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-top">
+                  <span>Organizations</span>
+                  <i data-lucide="building-2"></i>
+                </div>
+                <h2 id="orgCount">0</h2>
+                <small>Registered organizations</small>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-top">
+                  <span>Videos</span>
+                  <i data-lucide="video"></i>
+                </div>
+                <h2 id="videoCount">0</h2>
+                <small>Awareness video library</small>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-top">
+                  <span>Messages</span>
+                  <i data-lucide="message-square"></i>
+                </div>
+                <h2 id="messageCount">0</h2>
+                <small>Awareness messages</small>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-top">
+                  <span>Distributions</span>
+                  <i data-lucide="send"></i>
+                </div>
+                <h2 id="distributionCount">0</h2>
+                <small>Distribution records</small>
+              </div>
+            </div>
+
+            <div class="section-heading">
+              <div>
+                <h2>Quick actions</h2>
+                <p>Choose what you want to manage.</p>
+              </div>
+            </div>
+
+            <div class="quick-grid">
+              <button class="quick-card" onclick="showSection('organizations')">
+                <i data-lucide="building-2"></i>
+                <strong>Add organization</strong>
+                <small>Register a partner organization</small>
+                <span>→</span>
+              </button>
+
+              <button class="quick-card" onclick="showSection('videos')">
+                <i data-lucide="upload"></i>
+                <strong>Upload video</strong>
+                <small>Add awareness content</small>
+                <span>→</span>
+              </button>
+
+              <button class="quick-card" onclick="showSection('messages')">
+                <i data-lucide="message-circle"></i>
+                <strong>Create message</strong>
+                <small>Prepare awareness messages</small>
+                <span>→</span>
+              </button>
+
+              <button class="quick-card" onclick="showSection('distribution')">
+                <i data-lucide="radio-tower"></i>
+                <strong>Manage distribution</strong>
+                <small>Track distribution records</small>
+                <span>→</span>
+              </button>
+            </div>
+
+            <div class="panel">
+              <div class="section-heading">
+                <div>
+                  <h2>Platform information</h2>
+                  <p>Supported awareness languages</p>
+                </div>
+              </div>
+              <div class="language-list">
+                <span>Amharic</span>
+                <span>Afaan Oromo</span>
+                <span>Somali</span>
+                <span>Tigrinya</span>
+                <span>Afar</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ORGANIZATIONS -->
+          <section class="page-section" id="organizations">
+            <div class="page-title">
+              <div>
+                <p class="eyebrow">PARTNERS</p>
+                <h1>Organizations</h1>
+                <p class="subheading">Manage your partner organizations.</p>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2>Add organization</h2>
+              <form id="organizationForm" class="form-grid">
+                <input id="orgName" placeholder="Organization name" required />
+                <select id="orgType" required>
+                  <option value="">Select organization type</option>
+                  <option value="NGO">NGO</option>
+                  <option value="Government">Government</option>
+                  <option value="Health Institution">Health Institution</option>
+                  <option value="Community Organization">
+                    Community Organization
+                  </option>
+                  <option value="Other">Other</option>
+                </select>
+                <button class="primary-btn" type="submit">
+                  Add organization
+                </button>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="list-header">
+                <h2>Registered organizations</h2>
+                <input
+                  id="orgSearch"
+                  class="search-input"
+                  placeholder="Search organizations..."
+                />
+              </div>
+              <div id="organizationsList" class="data-list"></div>
+            </div>
+          </section>
+
+          <!-- VIDEOS -->
+          <section class="page-section" id="videos">
+            <div class="page-title">
+              <div>
+                <p class="eyebrow">CONTENT LIBRARY</p>
+                <h1>Awareness videos</h1>
+                <p class="subheading">Upload and manage multilingual videos.</p>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2>Upload new video</h2>
+              <form id="videoForm" class="form-grid">
+                <input name="title" placeholder="Video title" required />
+                <select name="language" required>
+                  <option value="">Select language</option>
+                  <option>Amharic</option>
+                  <option>Afaan Oromo</option>
+                  <option>Somali</option>
+                  <option>Tigrinya</option>
+                  <option>Afar</option>
+                </select>
+                <input name="category" placeholder="Category" required />
+                <label class="file-upload">
+                  <i data-lucide="file-video"></i>
+                  <span>Select video file</span>
+                  <input
+                    type="file"
+                    name="video"
+                    accept=".mp4,.mov,.webm"
+                    required
+                  />
+                </label>
+                <button class="primary-btn" type="submit">Upload video</button>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="list-header">
+                <h2>Video library</h2>
+                <input
+                  id="videoSearch"
+                  class="search-input"
+                  placeholder="Search videos..."
+                />
+              </div>
+              <div id="videosList" class="data-list"></div>
+            </div>
+          </section>
+
+          <!-- MESSAGES -->
+          <section class="page-section" id="messages">
+            <div class="page-title">
+              <div>
+                <p class="eyebrow">AWARENESS CONTENT</p>
+                <h1>Messages</h1>
+                <p class="subheading">Create and manage awareness messages.</p>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2>Create new message</h2>
+              <form id="messageForm" class="form-grid">
+                <input id="msgTitle" placeholder="Message title" required />
+                <select id="msgLanguage" required>
+                  <option value="">Select language</option>
+                  <option>Amharic</option>
+                  <option>Afaan Oromo</option>
+                  <option>Somali</option>
+                  <option>Tigrinya</option>
+                  <option>Afar</option>
+                </select>
+                <input id="msgCategory" placeholder="Category" required />
+                <select id="msgType" required>
+                  <option value="">Content type</option>
+                  <option>SMS</option>
+                  <option>Call Center Script</option>
+                  <option>General</option>
+                </select>
+                <textarea
+                  id="msgContent"
+                  placeholder="Write your awareness message..."
+                  required
+                ></textarea>
+                <button class="primary-btn" type="submit">
+                  Create message
+                </button>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="list-header">
+                <h2>Message library</h2>
+                <input
+                  id="messageSearch"
+                  class="search-input"
+                  placeholder="Search messages..."
+                />
+              </div>
+              <div id="messagesList" class="data-list"></div>
+            </div>
+          </section>
+
+          <!-- DISTRIBUTION -->
+          <section class="page-section" id="distribution">
+            <div class="page-title">
+              <div>
+                <p class="eyebrow">CAMPAIGN MANAGEMENT</p>
+                <h1>Distribution</h1>
+                <p class="subheading">
+                  Create and track awareness distribution records.
+                </p>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2>Create distribution</h2>
+              <form id="distributionForm" class="form-grid">
+                <select id="distributionMessage" required>
+                  <option value="">Select approved message</option>
+                </select>
+                <select id="distributionOrganization" required>
+                  <option value="">Select organization</option>
+                </select>
+                <select id="distributionChannel" required>
+                  <option value="">Select channel</option>
+                  <option>Digital Screens</option>
+                  <option>Customer Communication</option>
+                  <option>Social Media</option>
+                  <option>Call Center</option>
+                  <option>Partner Mobile App</option>
+                </select>
+                <input type="datetime-local" id="scheduledAt" />
+                <button class="primary-btn" type="submit">
+                  Create distribution
+                </button>
+              </form>
+              <p class="form-note">
+                Creating a record does not automatically deliver content to an
+                organization.
+              </p>
+            </div>
+
+            <div class="panel">
+              <h2>Distribution records</h2>
+              <div id="distributionsList" class="data-list"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

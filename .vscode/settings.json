@@ -1,0 +1,8 @@
+{
+  "editor.formatOnPaste": true,
+  "editor.inlineSuggest.edits.showCollapsed": true,
+  "editor.suggest.preview": true,
+  "editor.suggest.shareSuggestSelections": true,
+  "editor.suggest.snippetsPreventQuickSuggestions": true,
+  "editor.inlineSuggest.triggerCommandOnProviderChange": true
+}
